@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>komame オーダー作品集</title>
+<meta name="description" content="バッグを開けるたび、好きな世界が広がる。komame のオーダーメイド バッグインバッグ、これまでの作品集です。">
+<meta property="og:type" content="website">
+<meta property="og:title" content="komame オーダー作品集">
+<meta property="og:description" content="バッグを開けるたび、好きな世界が広がる。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#1b1917;
+    --ink-soft:#5c564e;
+    --line:#e2ddd4;
+    --paper:#ffffff;
+    --cream:#faf8f4;
+    --accent:#8c7b63;
+    --serif:"Noto Serif JP","Hiragino Mincho ProN","Yu Mincho",YuMincho,serif;
+    --wrap:680px;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;padding:0}
+  body{
+    background:var(--paper);
+    color:var(--ink);
+    font-family:var(--serif);
+    font-size:17px;
+    line-height:1.95;
+    font-weight:400;
+    letter-spacing:.03em;
+    -webkit-font-smoothing:antialiased;
+  }
+  img{max-width:100%;display:block}
+  button{font-family:inherit;color:inherit;cursor:pointer}
+
+  .wrap{max-width:var(--wrap);margin:0 auto;padding:0 20px}
+
+  /* ---------- ヘッダー ---------- */
+  header{padding:56px 0 28px;text-align:center}
+  .logo{
+    font-size:13px;letter-spacing:.42em;text-indent:.42em;
+    color:var(--accent);margin:0 0 22px;font-weight:500;
+  }
+  h1{
+    font-size:28px;line-height:1.6;font-weight:500;
+    margin:0 0 24px;letter-spacing:.08em;
+  }
+  .catch{
+    font-size:18px;line-height:2;color:var(--ink-soft);
+    margin:0 auto;max-width:17em;
+  }
+  .rule{width:48px;height:1px;background:var(--line);margin:34px auto 0;border:0}
+
+  .intro{
+    padding:28px 0 4px;font-size:16px;line-height:2.1;
+    color:var(--ink-soft);text-align:center;
+  }
+
+  /* ---------- 絞り込み ---------- */
+  .filters{
+    position:sticky;top:0;z-index:30;overflow:hidden;
+    background:rgba(255,255,255,.96);
+    backdrop-filter:saturate(140%) blur(8px);
+    border-bottom:1px solid var(--line);
+    margin-top:34px;
+  }
+  .filters-inner{
+    display:flex;gap:10px;overflow-x:auto;
+    padding:14px 20px;scrollbar-width:none;
+    max-width:var(--wrap);margin:0 auto;
+  }
+  .filters-inner::-webkit-scrollbar{display:none}
+  .filters::after{
+    content:"";position:absolute;right:0;top:0;bottom:1px;width:34px;pointer-events:none;
+    background:linear-gradient(to left,#fff,rgba(255,255,255,0));
+  }
+  .chip{
+    flex:0 0 auto;border:1px solid var(--line);background:#fff;
+    border-radius:999px;padding:11px 20px;font-size:15px;
+    letter-spacing:.06em;white-space:nowrap;color:var(--ink-soft);
+    transition:.18s;min-height:44px;
+  }
+  .chip[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
+
+  /* ---------- 作品一覧 ---------- */
+  .grid{padding:30px 0 10px;display:flex;flex-direction:column;gap:46px}
+  .card{
+    border:0;background:none;padding:0;width:100%;text-align:left;display:block;
+  }
+  .card .shot{
+    display:block;position:relative;width:100%;aspect-ratio:4/3;overflow:hidden;
+    background:var(--cream);border:1px solid var(--line);
+  }
+  .card .shot img{width:100%;height:100%;object-fit:cover;transition:.4s}
+  .card:hover .shot img{transform:scale(1.03)}
+  .ph{
+    width:100%;height:100%;display:flex;align-items:center;justify-content:center;
+    color:#b6ada0;font-size:14px;letter-spacing:.2em;background:
+      repeating-linear-gradient(45deg,#faf8f4 0 14px,#f5f1ea 14px 28px);
+  }
+  .badge{
+    position:absolute;left:0;bottom:0;background:rgba(27,25,23,.82);color:#fff;
+    font-size:12.5px;letter-spacing:.14em;padding:7px 14px;
+  }
+  .card .t{
+    display:block;font-size:19px;font-weight:500;line-height:1.75;margin:18px 0 6px;letter-spacing:.05em;
+  }
+  .card .lead{display:block;margin:0;font-size:15.5px;color:var(--ink-soft);line-height:1.9}
+  .card .more{
+    display:inline-block;margin-top:12px;font-size:14.5px;color:var(--accent);
+    letter-spacing:.1em;border-bottom:1px solid var(--line);padding-bottom:3px;
+  }
+  .empty{padding:60px 0;text-align:center;color:var(--ink-soft);font-size:16px}
+
+  /* ---------- 詳細 ---------- */
+  .sheet{
+    position:fixed;inset:0;z-index:60;background:#fff;overflow-y:auto;
+    -webkit-overflow-scrolling:touch;display:none;
+  }
+  .sheet.open{display:block}
+  .sheet-bar{
+    position:sticky;top:0;background:rgba(255,255,255,.96);
+    backdrop-filter:blur(8px);border-bottom:1px solid var(--line);
+    display:flex;justify-content:flex-end;padding:10px 12px;z-index:5;
+  }
+  .close{
+    border:1px solid var(--line);background:#fff;border-radius:999px;
+    padding:10px 20px;font-size:15px;letter-spacing:.1em;min-height:44px;
+  }
+  .sheet-body{max-width:var(--wrap);margin:0 auto;padding:30px 20px 80px}
+  .sheet h2{font-size:23px;font-weight:500;line-height:1.7;margin:0 0 12px;letter-spacing:.05em}
+  .tags{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 34px}
+  .tag{
+    font-size:13px;letter-spacing:.12em;color:var(--ink-soft);
+    border:1px solid var(--line);border-radius:999px;padding:5px 14px;
+  }
+  .block{margin:0 0 38px}
+  .block h3{
+    font-size:14px;font-weight:500;letter-spacing:.24em;color:var(--accent);
+    margin:0 0 14px;padding-bottom:10px;border-bottom:1px solid var(--line);
+  }
+  .block p{margin:0;font-size:17px;line-height:2.05}
+  .block ul{margin:0;padding-left:1.15em}
+  .block li{margin-bottom:12px;font-size:17px;line-height:2}
+  .block li::marker{color:var(--accent)}
+  .photos{display:flex;flex-direction:column;gap:14px}
+  .photos button{border:1px solid var(--line);padding:0;background:var(--cream);display:block}
+  .photos img{width:100%;height:auto}
+  .tapnote{margin:12px 0 0;font-size:13.5px;color:var(--ink-soft);text-align:center;letter-spacing:.08em}
+  .movie{position:relative;width:100%;aspect-ratio:16/9;margin-top:18px;background:#000}
+  .movie iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+  .voice{
+    background:var(--cream);border-left:2px solid var(--accent);
+    padding:24px 22px;margin:0;font-size:16.5px;line-height:2.05;
+  }
+  .voice cite{display:block;margin-top:10px;font-size:13.5px;font-style:normal;color:var(--ink-soft);letter-spacing:.1em}
+  .spec{border-top:1px solid var(--line);padding-top:24px;font-size:16px;color:var(--ink-soft);line-height:2.05}
+  .spec b{color:var(--ink);font-weight:500}
+
+  /* ---------- 拡大 ---------- */
+  .lb{position:fixed;inset:0;z-index:90;background:rgba(20,18,16,.96);display:none;
+      align-items:center;justify-content:center;padding:16px}
+  .lb.open{display:flex}
+  .lb img{max-width:100%;max-height:86vh;object-fit:contain}
+  .lb .close{position:absolute;top:14px;right:14px;background:#fff}
+
+  /* ---------- 流れ ---------- */
+  .flow{background:var(--cream);margin-top:70px;padding:60px 0}
+  .sec-title{text-align:center;margin:0 0 10px;font-size:22px;font-weight:500;letter-spacing:.14em}
+  .sec-sub{text-align:center;margin:0 0 44px;font-size:15px;color:var(--ink-soft);letter-spacing:.06em}
+  ol.steps{list-style:none;margin:0;padding:0;counter-reset:s}
+  ol.steps li{
+    counter-increment:s;position:relative;padding:0 0 32px 56px;
+  }
+  ol.steps li::before{
+    content:counter(s);position:absolute;left:0;top:2px;
+    width:36px;height:36px;border:1px solid var(--accent);border-radius:50%;
+    color:var(--accent);font-size:15px;display:flex;align-items:center;justify-content:center;
+    background:#fff;
+  }
+  ol.steps li::after{
+    content:"";position:absolute;left:18px;top:42px;bottom:8px;width:1px;background:var(--line);
+  }
+  ol.steps li:last-child{padding-bottom:0}
+  ol.steps li:last-child::after{display:none}
+  ol.steps h3{margin:4px 0 6px;font-size:18px;font-weight:500;letter-spacing:.06em}
+  ol.steps p{margin:0;font-size:15.5px;color:var(--ink-soft);line-height:2}
+  li.key::before{background:var(--ink);border-color:var(--ink);color:#fff}
+  li.key h3{color:var(--ink)}
+  .key-note{
+    margin-top:14px;background:#fff;border:1px solid var(--line);
+    padding:18px 20px;font-size:15.5px;line-height:2;color:var(--ink);
+  }
+
+  /* ---------- 最後の案内 ---------- */
+  .outro{padding:68px 0 90px;text-align:center}
+  .outro h2{font-size:21px;font-weight:500;letter-spacing:.1em;margin:0 0 18px;line-height:1.8}
+  .outro p{margin:0 auto;max-width:22em;font-size:16px;line-height:2.1;color:var(--ink-soft)}
+  footer{border-top:1px solid var(--line);padding:30px 0 46px;text-align:center}
+  footer p{margin:0;font-size:12.5px;letter-spacing:.3em;color:#a79e92}
+
+  @media (min-width:640px){
+    body{font-size:17.5px}
+    h1{font-size:34px}
+    .grid{display:grid;grid-template-columns:1fr 1fr;gap:44px 28px}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <p class="logo">komame</p>
+    <h1>オーダー作品集</h1>
+    <p class="catch">バッグを開けるたび、<br>好きな世界が広がる</p>
+    <hr class="rule">
+  </div>
+</header>
+
+<div class="wrap">
+  <p class="intro">
+    お手持ちのバッグに合わせて、ひとつずつお仕立てしてきた<br>
+    バッグインバッグの記録です。<br>
+    「こんなこともできるんだ」を、見つけていただけたら。
+  </p>
+</div>
+
+<div class="browse">
+  <nav class="filters" aria-label="作品の絞り込み">
+    <div class="filters-inner" id="filters"></div>
+  </nav>
+
+  <main class="wrap">
+    <div class="grid" id="grid"></div>
+    <p class="empty" id="empty" hidden>この条件の作品はまだありません。</p>
+  </main>
+</div>
+
+<section class="flow">
+  <div class="wrap">
+    <h2 class="sec-title">オーダーの流れ</h2>
+    <p class="sec-sub">はじめての方も、ご相談から一緒に決めていきます</p>
+    <ol class="steps">
+      <li>
+        <h3>お申し込み</h3>
+        <p>公式LINEのオーダー会のご案内から、お申し込みください。この時点ではまだ、何も決まっていなくて大丈夫です。</p>
+      </li>
+      <li>
+        <h3>ご相談</h3>
+        <p>お手持ちのバッグ、入れたいもの、いま困っていることをお聞かせください。「何を頼めばいいか分からない」という状態から、一緒に形にしていきます。生地や色もここで選びます。</p>
+      </li>
+      <li>
+        <h3>制作</h3>
+        <p>お伺いした内容をもとに、ひとつずつお仕立てします。</p>
+      </li>
+      <li class="key">
+        <h3>完成後、写真と動画でご確認</h3>
+        <p>仕上がったものを、写真と動画でお送りします。実際のポケットの位置や大きさを、お手元で見るのと同じように確かめていただけます。</p>
+        <div class="key-note">
+          気になるところがあれば、このときにお知らせください。<br>
+          <b>納得していただいてから、お支払いに進みます。</b>
+        </div>
+      </li>
+      <li class="key">
+        <h3>ご購入・お届け</h3>
+        <p>ご確認いただいたあとに、お手続きとお届けとなります。</p>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<section class="outro">
+  <div class="wrap">
+    <h2>次のオーダー会は<br>公式LINEでお知らせします</h2>
+    <p>
+      オーダー会は、ひとつずつ丁寧にお作りするため、人数をしぼって不定期に開いています。<br>
+      次回のご案内は、komame の公式LINEからお届けします。
+    </p>
+  </div>
+</section>
+
+<footer><p>komame</p></footer>
+
+<!-- 詳細 -->
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
+  <div class="sheet-bar"><button class="close" id="sheetClose">閉じる</button></div>
+  <div class="sheet-body" id="sheetBody"></div>
+</div>
+
+<!-- 写真の拡大 -->
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="写真の拡大">
+  <button class="close" id="lbClose">閉じる</button>
+  <img id="lbImg" alt="">
+</div>
+
+<script>
+/* ===== 作品データ ===== */
+const WORKS = [
+  {
+    id:"longchamp-pliage-energy-s",
+    title:"ロンシャン ル・プリアージュ エナジーS 用",
+    brand:"ロンシャン",
+    type:"フルオーダー",
+    lead:"ポケットの配置は、お客様が描いてくださった図から。",
+    request:"ポケットをどこに、どんな大きさで付けたいか。お客様がご自身でデザイン案を描いて持ってきてくださいました。",
+    ideas:[
+      "壁付けのファスナーポケットの横に、マチ付きのファスナーポケットを追加しました。",
+      "両サイドにボトルホルダーを設置しました。",
+      "仕切りの両サイドにもポケットを付け、たくさんの機能ポケットを備えています。"
+    ],
+    photos:[],
+    youtube:"",
+    voice:"",
+    spec:"お手持ちのロンシャン ル・プリアージュ エナジーS トップハンドルに合わせてお仕立てしました。"
+  },
+  {
+    id:"walnut-lavender",
+    title:"ウォールナッツ × ラベンダー",
+    brand:"",
+    type:"フルオーダー",
+    lead:"2度目のご注文。同じ形のまま、色だけ変えて。",
+    request:"オーダーメイドは2回目のお客様。前回と同じサイズ・同じポケットの仕様のまま、色を変えたいというご依頼でした。",
+    ideas:[
+      "人気のマチありファスナーポケットを真ん中に設置し、収納だけでなく仕切りの役割も持たせました。",
+      "表生地と内生地のポケットにウォールナッツの生地を使い、華やかな見た目に仕上げました。"
+    ],
+    photos:[],
+    youtube:"",
+    voice:"",
+    spec:"特定のバッグに合わせたものではなく、サイズをご指定いただいてお仕立てしました。"
+  },
+  {
+    id:"therow-margaux12",
+    title:"The Row マルゴーショルダー12 用",
+    brand:"The Row",
+    type:"フルオーダー",
+    lead:"中身が飛び出さないように、布の蓋を。",
+    request:"「荷物が中から飛び出ないように、蓋がほしいです」というご要望をいただきました。バッグの形が少し難しく、お客様にもたくさん手伝っていただきながらサイズを決めていきました。",
+    ideas:[
+      "布の蓋をご提案しました。生地はマロリーブラックを使い、華やかな見た目に。",
+      "中はマロリーホワイトを使い、ファスナーポケットとポケットを縁取ってアクセントにしました。"
+    ],
+    photos:[],
+    youtube:"",
+    voice:"想像以上に素敵です。お値段以上の価値がありました。",
+    spec:"お手持ちの The Row マルゴーショルダー12 に合わせてお仕立てしました。"
+  }
+];
+
+/* ===== 絞り込み =====
+   ブランド別のボタンも出したくなったら、次の行を true に変えるだけです。 */
+const SHOW_BRAND_FILTER = false;
+
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const ORDER = ["セミオーダー","フルオーダー"];
+const types = ORDER.filter(t => WORKS.some(w => w.type === t));
+const brands = [...new Set(WORKS.map(w => w.brand).filter(Boolean))];
+const FILTERS = [{k:"all",l:"すべて"}]
+  .concat(types.map(t => ({k:"type:" + t, l:t})))
+  .concat(SHOW_BRAND_FILTER ? brands.map(b => ({k:"brand:" + b, l:b})) : []);
+
+let current = "all";
+
+const elFilters = document.getElementById("filters");
+const elGrid    = document.getElementById("grid");
+const elEmpty   = document.getElementById("empty");
+
+elFilters.innerHTML = FILTERS.map(f =>
+  `<button class="chip" data-k="${esc(f.k)}" aria-pressed="${f.k === "all"}">${esc(f.l)}</button>`
+).join("");
+
+elFilters.addEventListener("click", e => {
+  const b = e.target.closest(".chip");
+  if (!b) return;
+  current = b.dataset.k;
+  [...elFilters.children].forEach(c => c.setAttribute("aria-pressed", c === b));
+  render();
+});
+
+function match(w){
+  if (current === "all") return true;
+  const [kind, val] = current.split(/:(.+)/);
+  return kind === "type" ? w.type === val : w.brand === val;
+}
+
+function thumb(w){
+  if (w.photos.length) return `<img src="${esc(w.photos[0])}" alt="${esc(w.title)}" loading="lazy">`;
+  return `<div class="ph">写真を準備中</div>`;
+}
+
+function render(){
+  const list = WORKS.filter(match);
+  elEmpty.hidden = list.length > 0;
+  elGrid.innerHTML = list.map(w => `
+    <button class="card" data-id="${esc(w.id)}">
+      <span class="shot">${thumb(w)}<span class="badge">${esc(w.type)}</span></span>
+      <span class="t">${esc(w.title)}</span>
+      <span class="lead">${esc(w.lead)}</span>
+      <span class="more">くわしく見る</span>
+    </button>`).join("");
+}
+
+/* ===== 詳細 ===== */
+const sheet = document.getElementById("sheet");
+const sheetBody = document.getElementById("sheetBody");
+
+function ytId(url){
+  const m = String(url).match(/(?:youtu\.be\/|v=|shorts\/|embed\/)([A-Za-z0-9_-]{11})/);
+  return m ? m[1] : "";
+}
+
+function open(id){
+  const w = WORKS.find(x => x.id === id);
+  if (!w) return;
+  const vid = ytId(w.youtube);
+  sheetBody.innerHTML = `
+    <h2 id="sheetTitle">${esc(w.title)}</h2>
+    <div class="tags"><span class="tag">${esc(w.type)}</span>${w.brand ? `<span class="tag">${esc(w.brand)}</span>` : ``}</div>
+
+    <div class="block">
+      <h3>お客様のご要望</h3>
+      <p>${esc(w.request)}</p>
+    </div>
+
+    <div class="block">
+      <h3>ご提案した工夫</h3>
+      <ul>${w.ideas.map(i => `<li>${esc(i)}</li>`).join("")}</ul>
+    </div>
+
+    <div class="block">
+      <h3>作品の写真</h3>
+      ${w.photos.length
+        ? `<div class="photos">${w.photos.map((p,i) =>
+            `<button data-full="${esc(p)}"><img src="${esc(p)}" alt="${esc(w.title)} ${i+1}枚目" loading="lazy"></button>`
+          ).join("")}</div><p class="tapnote">写真をタップすると大きく見られます</p>`
+        : `<div class="ph" style="height:200px">写真を準備中</div>`}
+      ${vid ? `<div class="movie"><iframe src="https://www.youtube.com/embed/${esc(vid)}" title="${esc(w.title)} の動画" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>` : ``}
+    </div>
+
+    ${w.voice ? `<div class="block"><h3>お客様から</h3>
+      <blockquote class="voice">${esc(w.voice)}<cite>お受け取り後にいただいたお声</cite></blockquote></div>` : ``}
+
+    <div class="spec">
+      <b>${esc(w.type)}</b><br>${esc(w.spec)}
+    </div>`;
+  sheet.classList.add("open");
+  sheet.scrollTop = 0;
+  document.body.style.overflow = "hidden";
+}
+
+function closeSheet(){
+  sheet.classList.remove("open");
+  document.body.style.overflow = "";
+}
+
+elGrid.addEventListener("click", e => {
+  const c = e.target.closest(".card");
+  if (c) open(c.dataset.id);
+});
+document.getElementById("sheetClose").addEventListener("click", closeSheet);
+
+/* ===== 写真の拡大 ===== */
+const lb = document.getElementById("lb");
+const lbImg = document.getElementById("lbImg");
+
+sheetBody.addEventListener("click", e => {
+  const b = e.target.closest("[data-full]");
+  if (!b) return;
+  lbImg.src = b.dataset.full;
+  lb.classList.add("open");
+});
+function closeLb(){ lb.classList.remove("open"); lbImg.src = ""; }
+document.getElementById("lbClose").addEventListener("click", closeLb);
+lb.addEventListener("click", e => { if (e.target === lb) closeLb(); });
+
+document.addEventListener("keydown", e => {
+  if (e.key !== "Escape") return;
+  if (lb.classList.contains("open")) closeLb();
+  else if (sheet.classList.contains("open")) closeSheet();
+});
+
+render();
+</script>
+</body>
+</html>
