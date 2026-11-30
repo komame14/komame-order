@@ -314,9 +314,9 @@ const WORKS = [
     ],
     thumb:"images/longchamp-pliage-energy-s/thumb.jpg",
     photos:[
-      "images/longchamp-pliage-energy-s/1.jpg",
-      "images/longchamp-pliage-energy-s/2.jpg",
-      "images/longchamp-pliage-energy-s/3.jpg"
+      {s:"images/longchamp-pliage-energy-s/1.jpg", w:1280, h:1280},
+      {s:"images/longchamp-pliage-energy-s/2.jpg", w:1057, h:1400},
+      {s:"images/longchamp-pliage-energy-s/3.jpg", w:1057, h:1400}
     ],
     youtube:"",
     voice:"",
@@ -392,8 +392,12 @@ function match(w){
   return kind === "type" ? w.type === val : w.brand === val;
 }
 
+/* 写真は "パス" でも {s:パス, w:幅, h:高さ} でも書けます。
+   幅と高さを書いておくと、読み込み中に表示がガタつきません。 */
+const photo = p => (typeof p === "string" ? {s:p} : p);
+
 function thumb(w){
-  const src = w.thumb || w.photos[0];
+  const src = w.thumb || (w.photos[0] && photo(w.photos[0]).s);
   if (src) return `<img src="${esc(src)}" alt="${esc(w.title)}" loading="lazy">`;
   return `<div class="ph">写真を準備中</div>`;
 }
@@ -440,9 +444,11 @@ function open(id){
     <div class="block">
       <h3>作品の写真</h3>
       ${w.photos.length
-        ? `<div class="photos">${w.photos.map((p,i) =>
-            `<button data-full="${esc(p)}"><img src="${esc(p)}" alt="${esc(w.title)} ${i+1}枚目" loading="lazy"></button>`
-          ).join("")}</div><p class="tapnote">写真をタップすると大きく見られます</p>`
+        ? `<div class="photos">${w.photos.map((p,i) => {
+            const o = photo(p);
+            const dim = (o.w && o.h) ? ` width="${o.w}" height="${o.h}"` : ``;
+            return `<button data-full="${esc(o.s)}"><img src="${esc(o.s)}"${dim} alt="${esc(w.title)} ${i+1}枚目" loading="lazy"></button>`;
+          }).join("")}</div><p class="tapnote">写真をタップすると大きく見られます</p>`
         : `<div class="ph" style="height:200px">写真を準備中</div>`}
       ${vid ? `<div class="movie"><iframe src="https://www.youtube.com/embed/${esc(vid)}" title="${esc(w.title)} の動画" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>` : ``}
     </div>

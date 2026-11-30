@@ -83,6 +83,8 @@ if ($files.Count -eq 0) {
   return
 }
 
+$id = Split-Path $Dest -Leaf
+$entries = @()
 $i = 0
 foreach ($f in $files) {
   $i++
@@ -90,6 +92,7 @@ foreach ($f in $files) {
   $r = Save-Resized $f.FullName $out $Max
   $kb = [math]::Round((Get-Item -LiteralPath $out).Length / 1KB)
   Write-Output ("{0} -> {1}.jpg  {2}x{3}  {4} KB" -f $f.Name, $i, $r.W, $r.H, $kb)
+  $entries += ('      {{s:"images/{0}/{1}.jpg", w:{2}, h:{3}}}' -f $id, $i, $r.W, $r.H)
 
   if ($i -eq 1) {
     $tOut = Join-Path $Dest "thumb.jpg"
@@ -99,3 +102,9 @@ foreach ($f in $files) {
   }
 }
 Write-Output ("Done. {0} photo(s)." -f $i)
+Write-Output ""
+Write-Output "--- snippet for index.html ---"
+Write-Output ('    thumb:"images/{0}/thumb.jpg",' -f $id)
+Write-Output "    photos:["
+Write-Output ($entries -join ",`r`n")
+Write-Output "    ],"
