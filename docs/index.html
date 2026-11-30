@@ -312,7 +312,12 @@ const WORKS = [
       "両サイドにボトルホルダーを設置しました。",
       "仕切りの両サイドにもポケットを付け、たくさんの機能ポケットを備えています。"
     ],
-    photos:[],
+    thumb:"images/longchamp-pliage-energy-s/thumb.jpg",
+    photos:[
+      "images/longchamp-pliage-energy-s/1.jpg",
+      "images/longchamp-pliage-energy-s/2.jpg",
+      "images/longchamp-pliage-energy-s/3.jpg"
+    ],
     youtube:"",
     voice:"",
     spec:"お手持ちのロンシャン ル・プリアージュ エナジーS トップハンドルに合わせてお仕立てしました。"
@@ -388,7 +393,8 @@ function match(w){
 }
 
 function thumb(w){
-  if (w.photos.length) return `<img src="${esc(w.photos[0])}" alt="${esc(w.title)}" loading="lazy">`;
+  const src = w.thumb || w.photos[0];
+  if (src) return `<img src="${esc(src)}" alt="${esc(w.title)}" loading="lazy">`;
   return `<div class="ph">写真を準備中</div>`;
 }
 
