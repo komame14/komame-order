@@ -160,8 +160,15 @@
     padding:24px 22px;margin:0;font-size:16.5px;line-height:2.05;
   }
   .voice cite{display:block;margin-top:10px;font-size:13.5px;font-style:normal;color:var(--ink-soft);letter-spacing:.1em}
-  .spec{border-top:1px solid var(--line);padding-top:24px;font-size:16px;color:var(--ink-soft);line-height:2.05}
-  .spec b{color:var(--ink);font-weight:500}
+  .specs{margin:0}
+  .srow{display:flex;gap:14px;padding:15px 0;border-bottom:1px solid var(--line)}
+  .srow:first-child{border-top:1px solid var(--line)}
+  .srow dt{flex:0 0 6.4em;margin:0;font-size:13.5px;letter-spacing:.12em;color:var(--accent);padding-top:.55em}
+  .srow dd{margin:0;flex:1;font-size:16.5px;line-height:1.95}
+  .srow ul{margin:0;padding-left:1.1em}
+  .srow li{margin-bottom:7px;font-size:16px;line-height:1.85}
+  .srow li:last-child{margin-bottom:0}
+  .specnote{margin:18px 0 0;font-size:15px;line-height:1.95;color:var(--ink-soft)}
 
   /* ---------- 拡大 ---------- */
   .lb{position:fixed;inset:0;z-index:90;background:rgba(20,18,16,.96);display:none;
@@ -308,12 +315,16 @@ const WORKS = [
     brand:"ロンシャン",
     type:"フルオーダー",
     lead:"ポケットの配置は、お客様が描いてくださった図から。",
-    request:"ポケットをどこに、どんな大きさで付けたいか。お客様がご自身でデザイン案を描いて持ってきてくださいました。",
-    ideas:[
-      "壁付けのファスナーポケットの横に、マチ付きのファスナーポケットを追加しました。",
-      "両サイドにボトルホルダーを設置しました。",
-      "仕切りの両サイドにもポケットを付け、たくさんの機能ポケットを備えています。"
+    size:"",
+    color:"",
+    pockets:[
+      "壁付けのファスナーポケット × 1",
+      "マチ付きのファスナーポケット × 1",
+      "ボトルホルダー × 2",
+      "仕切りの両サイドにポケット"
     ],
+    request:"ポケットをどこに、どんな大きさで付けたいか。お客様がご自身でデザイン案を描いて持ってきてくださいました。",
+    ideas:[],
     thumb:"images/longchamp-pliage-energy-s/thumb.jpg",
     photos:[
       {s:"images/longchamp-pliage-energy-s/1.jpg", w:1280, h:1280},
@@ -331,8 +342,13 @@ const WORKS = [
     type:"フルオーダー",
     lead:"2度目のご注文。同じ形のまま、色だけ変えて。",
     request:"オーダーメイドは2回目のお客様。前回と同じサイズ・同じポケットの仕様のまま、色を変えたいというご依頼でした。",
+    size:"",
+    color:"",
+    pockets:[
+      "真ん中にマチありのファスナーポケット × 1"
+    ],
     ideas:[
-      "人気のマチありファスナーポケットを真ん中に設置し、収納だけでなく仕切りの役割も持たせました。",
+      "真ん中のファスナーポケットは、収納だけでなく仕切りの役割も持たせています。",
       "表生地と内生地のポケットにウォールナッツの生地を使い、華やかな見た目に仕上げました。"
     ],
     thumb:"images/walnut-lavender/thumb.jpg",
@@ -352,9 +368,15 @@ const WORKS = [
     type:"フルオーダー",
     lead:"中身が飛び出さないように、布の蓋を。",
     request:"「荷物が中から飛び出ないように、蓋がほしいです」というご要望をいただきました。バッグの形が少し難しく、お客様にもたくさん手伝っていただきながらサイズを決めていきました。",
+    size:"",
+    color:"",
+    pockets:[
+      "ファスナーポケット × 1",
+      "ポケット（マロリーホワイトで縁取り）"
+    ],
     ideas:[
       "布の蓋をご提案しました。生地はマロリーブラックを使い、華やかな見た目に。",
-      "中はマロリーホワイトを使い、ファスナーポケットとポケットを縁取ってアクセントにしました。"
+      "中はマロリーホワイトを使い、縁取りをアクセントにしました。"
     ],
     thumb:"images/therow-margaux12/thumb.jpg",
     photos:[
@@ -432,6 +454,10 @@ function render(){
 const sheet = document.getElementById("sheet");
 const sheetBody = document.getElementById("sheetBody");
 
+/* 仕様の1行。中身が空の項目は、行ごと出しません。 */
+const specRow = (label, html) =>
+  html ? `<div class="srow"><dt>${label}</dt><dd>${html}</dd></div>` : ``;
+
 function ytId(url){
   const m = String(url).match(/(?:youtu\.be\/|v=|shorts\/|embed\/)([A-Za-z0-9_-]{11})/);
   return m ? m[1] : "";
@@ -444,16 +470,6 @@ function open(id){
   sheetBody.innerHTML = `
     <h2 id="sheetTitle">${esc(w.title)}</h2>
     <div class="tags"><span class="tag">${esc(w.type)}</span>${w.brand ? `<span class="tag">${esc(w.brand)}</span>` : ``}</div>
-
-    <div class="block">
-      <h3>お客様のご要望</h3>
-      <p>${esc(w.request)}</p>
-    </div>
-
-    <div class="block">
-      <h3>ご提案した工夫</h3>
-      <ul>${w.ideas.map(i => `<li>${esc(i)}</li>`).join("")}</ul>
-    </div>
 
     <div class="block">
       <h3>作品の写真</h3>
@@ -469,12 +485,25 @@ function open(id){
         <p class="tapnote">▶ を押すと動画が再生されます</p>` : ``}
     </div>
 
-    ${w.voice ? `<div class="block"><h3>お客様から</h3>
-      <blockquote class="voice">${esc(w.voice)}<cite>お受け取り後にいただいたお声</cite></blockquote></div>` : ``}
+    <div class="block">
+      <h3>仕様</h3>
+      <dl class="specs">
+        ${specRow("サイズ", w.size ? esc(w.size) : "")}
+        ${specRow("カラー", w.color ? esc(w.color) : "")}
+        ${specRow("ポケット", (w.pockets && w.pockets.length)
+          ? `<ul>${w.pockets.map(p => `<li>${esc(p)}</li>`).join("")}</ul>` : "")}
+      </dl>
+      ${w.spec ? `<p class="specnote">${esc(w.spec)}</p>` : ``}
+    </div>
 
-    <div class="spec">
-      <b>${esc(w.type)}</b><br>${esc(w.spec)}
-    </div>`;
+    ${(w.request || (w.ideas && w.ideas.length)) ? `<div class="block">
+      <h3>この作品について</h3>
+      ${w.request ? `<p>${esc(w.request)}</p>` : ``}
+      ${(w.ideas && w.ideas.length) ? `<ul>${w.ideas.map(i => `<li>${esc(i)}</li>`).join("")}</ul>` : ``}
+    </div>` : ``}
+
+    ${w.voice ? `<div class="block"><h3>お客様から</h3>
+      <blockquote class="voice">${esc(w.voice)}<cite>お受け取り後にいただいたお声</cite></blockquote></div>` : ``}`;
   sheet.classList.add("open");
   sheet.scrollTop = 0;
   document.body.style.overflow = "hidden";
