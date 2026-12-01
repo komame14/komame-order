@@ -168,6 +168,7 @@
   .srow ul{margin:0;padding-left:1.1em}
   .srow li{margin-bottom:7px;font-size:16px;line-height:1.85}
   .srow li:last-child{margin-bottom:0}
+  .srow .nb{white-space:nowrap}
   .specnote{margin:18px 0 0;font-size:15px;line-height:1.95;color:var(--ink-soft)}
 
   /* ---------- 拡大 ---------- */
@@ -492,7 +493,9 @@ function open(id){
     <div class="block">
       <h3>仕様</h3>
       <dl class="specs">
-        ${specRow("サイズ", w.size ? esc(w.size) : "")}
+        ${specRow("サイズ", w.size
+          ? esc(w.size).split("×").map(s => `<span class="nb">${s.trim()}</span>`).join(" × ")
+          : "")}
         ${specRow("カラー", w.color ? esc(w.color) : "")}
         ${specRow("ポケット", (w.pockets && w.pockets.length)
           ? `<ul>${w.pockets.map(p => `<li>${esc(p)}</li>`).join("")}</ul>` : "")}
